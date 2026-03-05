@@ -100,6 +100,21 @@ patterns to play are the following:
 \chords{\chord{}{p1p4,p1p3,p1p3,p1p3,p1p4,p1p4}{} \def\numfrets{20}
 \chord{}{p{10}p{13},p{10}p{12},p{10}p{12},p{10}p{12},p{10}p{13},p{10}p{13}}{}}
 
+
+%-------------------------------------------------------------------------
+\section{Barre}
+
+You can add a barre by prefixing it to the {\tt $\backslash$chord} command. \\
+Example: 
+\begin{verbatim}
+  \setbarre{2}{1}{6}\chord{t}{n,p4,p4,p3,n,n}{FIS}
+\end{verbatim}
+Which produces \\ \setbarre{2}{1}{6}\chord{t}{n,p4,p4,p3,n,n}{FIS} \\
+The first argument to {\tt $\backslash$setbarre} denotes the bar where the barre
+must be located; the second denotes the string from which to start the barre; 
+the third denotes the string at which to end the barre.
+
+
 %-------------------------------------------------------------------------
 \section{Gchords and lyrics}
 
