@@ -55,6 +55,7 @@
 \newcommand\fatsiz{1.6}          % size of a fat note
 % Changed by Margarita
 %\newcommand\lenbar{2.0}         % lenght of sixth part of barré
+\newcommand\barrecirclesiz{0.9}  % size of barre's rounded extreme
 \newcommand\normalsiz{1.2}       % size of a normal note
 \newcommand\fingsiz{1.4}         % size of the circle around a numbered finger
 \newcommand\fatfingsiz{1.8}      % size of the circle around a numbered finger
@@ -107,6 +108,53 @@
 \newdimen\needsize
 \newdimen\ascale
 
+\newcount\barrefret
+\newcount\barrefrom
+\newcount\barreto
+\newif\ifbarre
+\barrefalse
+
+\newcount\@barreX
+\newcount\@barreY
+\newcount\@barreW
+
+\newcommand{\setbarre}[3]{%
+  \global\barrefret=#1\relax
+  \global\barrefrom=#2\relax
+  \global\barreto=#3\relax
+  \global\barretrue
+}
+
+\newcommand{\@drawbarre}{%
+  % Switch to half-units, same as putdots does for dots
+  \needsize=\ascale\divide\needsize by 2
+  \unitlength\needsize
+  % y: center of the barré-fret-slot
+  \@barreY=\numfrets
+  \advance\@barreY by \yoff
+  \advance\@barreY by -\barrefret
+  \multiply\@barreY by 2
+  \advance\@barreY by 1
+  % x: position of the first string
+  \@barreX=\barrefrom
+  \advance\@barreX by \xoff
+  \advance\@barreX by -1
+  \multiply\@barreX by 2
+  % width: number of strings
+  \@barreW=\barreto
+  \advance\@barreW by -\barrefrom
+  \multiply\@barreW by 2
+  % Line with filled circles at the extremes for rounded edges
+  \linethickness{3.5pt}
+  \put(\@barreX,\@barreY){\line(1,0){\@barreW}}
+  \thinlines
+  \put(\@barreX,\@barreY){\circle*{\barrecirclesiz}}
+  \advance\@barreX by \@barreW
+  \put(\@barreX,\@barreY){\circle*{\barrecirclesiz}}
+  % Restore unitlength
+  \unitlength\ascale
+}
+
 \newcommand\chord[3]{\vbox{\hbox{\ascale=\chordsize
 \truewidth=\strings\advance\truewidth by -1
 \advance\truewidth by \xoff
@@ -156,6 +204,7 @@
 \edef\notelabel{}
 
 \putdots{#2}{\chordsize}
+\ifbarre\@drawbarre\global\barrefalse\fi
 \put(\xoff,0){\hbox to \truewidth\ascale{\hss\namefont #3\hss}}
 \end{picture}
 }}}
